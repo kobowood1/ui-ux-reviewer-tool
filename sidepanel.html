@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Critique AI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎨 UI Critique AI</h1>
+      <p class="subtitle">AI-powered design analysis</p>
+    </header>
+
+    <div class="ai-status" id="aiStatus">
+      <div class="status-indicator">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking AI availability...</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="analyzePageBtn">
+        <span>🔍</span> Analyze Page
+      </button>
+      <button class="btn btn-secondary" id="checkA11yBtn">
+        <span>♿</span> Check Accessibility
+      </button>
+      <button class="btn btn-secondary" id="clearBtn">
+        <span>✨</span> Clear Overlays
+      </button>
+    </div>
+
+    <div class="tip">
+      <strong>💡 Tip:</strong> Hold Shift + Alt and click any element to inspect it
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="analysis">Analysis</button>
+      <button class="tab" data-tab="accessibility">Accessibility</button>
+      <button class="tab" data-tab="suggestions">AI Suggestions</button>
+    </div>
+
+    <div class="tab-content">
+      <div id="analysisTab" class="tab-pane active">
+        <div class="section">
+          <h3>Page Overview</h3>
+          <div id="pageOverview" class="info-grid">
+            <p class="placeholder">Click "Analyze Page" to see insights</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Element Inspector</h3>
+          <div id="elementInfo" class="info-grid">
+            <p class="placeholder">Shift + Alt + Click on any element to inspect</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="accessibilityTab" class="tab-pane">
+        <div class="section">
+          <div id="a11yResults">
+            <p class="placeholder">Click "Check Accessibility" to find issues</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="suggestionsTab" class="tab-pane">
+        <div class="section">
+          <h3>Design Critique</h3>
+          <div id="designCritique">
+            <p class="placeholder">Analyze page or element to get AI suggestions</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Color Scheme Suggestions</h3>
+          <button class="btn btn-primary" id="generateColorsBtn">
+            <span>🎨</span> Generate Color Palettes
+          </button>
+          <div id="colorSuggestions"></div>
+        </div>
+
+        <div class="section">
+          <h3>Layout Improvements</h3>
+          <button class="btn btn-primary" id="improveLayoutBtn">
+            <span>📐</span> Suggest Layout Changes
+          </button>
+          <div id="layoutSuggestions"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Processing with AI...</p>
+    </div>
+  </div>
+
+  <script src="utils/ai-integration.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

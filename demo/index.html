@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Critique AI - Demo Page</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="banner">
+    <h1>🎨 UI Critique AI Extension - Demo Page</h1>
+    <p>This page demonstrates various UI patterns and accessibility issues for testing the extension.</p>
+  </div>
+
+  <nav class="navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Welcome to the Demo</h2>
+      <p>Try the extension by clicking the extension icon and using the analysis features!</p>
+      <button class="cta-button">Get Started</button>
+    </section>
+
+    <section class="features">
+      <h2>Features to Test</h2>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>DOM Inspection</h3>
+          <p>Hold Shift + Alt and click any element to inspect it in detail.</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>Accessibility Check</h3>
+          <p>Right-click anywhere and select "Check Accessibility" to find WCAG violations.</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>AI Critique</h3>
+          <p>Get AI-powered design suggestions using Chrome's built-in AI.</p>
+        </div>
+        
+        <div class="feature-card">
+          <h3>Color Analysis</h3>
+          <p>Generate alternative color palettes based on the current design.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="accessibility-examples">
+      <h2>Accessibility Test Cases</h2>
+      
+      <div class="test-case">
+        <h3>Missing Alt Text</h3>
+        <img src="https://via.placeholder.com/200x150/667eea/ffffff?text=No+Alt+Text" width="200" height="150">
+        <p class="note">⚠️ This image is missing alt text</p>
+      </div>
+
+      <div class="test-case">
+        <h3>Low Contrast Text</h3>
+        <p class="low-contrast">This text has insufficient color contrast and should be flagged.</p>
+        <p class="note">⚠️ Contrast ratio below WCAG AA standard</p>
+      </div>
+
+      <div class="test-case">
+        <h3>Unlabeled Form</h3>
+        <form>
+          <input type="text" placeholder="Email address">
+          <input type="password" placeholder="Password">
+          <button type="submit">Submit</button>
+        </form>
+        <p class="note">⚠️ Inputs missing associated labels</p>
+      </div>
+
+      <div class="test-case">
+        <h3>Empty Link</h3>
+        <a href="#"></a>
+        <p class="note">⚠️ Link without text content</p>
+      </div>
+
+      <div class="test-case">
+        <h3>Proper Accessibility</h3>
+        <form>
+          <label for="proper-email">Email Address</label>
+          <input type="email" id="proper-email" name="email" required>
+          
+          <label for="proper-password">Password</label>
+          <input type="password" id="proper-password" name="password" required>
+          
+          <button type="submit" aria-label="Submit form">Submit</button>
+        </form>
+        <p class="note">✅ This form follows accessibility best practices</p>
+      </div>
+    </section>
+
+    <section class="design-examples">
+      <h2>Design Patterns to Analyze</h2>
+      
+      <div class="pattern-grid">
+        <div class="card card-shadow">
+          <h4>Card with Shadow</h4>
+          <p>Material design inspired card with drop shadow.</p>
+        </div>
+        
+        <div class="card card-border">
+          <h4>Card with Border</h4>
+          <p>Simple card with border styling.</p>
+        </div>
+        
+        <div class="card card-gradient">
+          <h4>Gradient Card</h4>
+          <p>Card with gradient background.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-examples">
+      <h2>Layout Analysis</h2>
+      
+      <div class="flex-container">
+        <div class="flex-item">Flex Item 1</div>
+        <div class="flex-item">Flex Item 2</div>
+        <div class="flex-item">Flex Item 3</div>
+      </div>
+
+      <div class="grid-container">
+        <div class="grid-item">Grid 1</div>
+        <div class="grid-item">Grid 2</div>
+        <div class="grid-item">Grid 3</div>
+        <div class="grid-item">Grid 4</div>
+        <div class="grid-item">Grid 5</div>
+        <div class="grid-item">Grid 6</div>
+      </div>
+    </section>
+
+    <section class="instructions">
+      <h2>How to Use the Extension</h2>
+      <ol>
+        <li><strong>Load the Extension:</strong> Go to <code>chrome://extensions/</code>, enable "Developer mode", click "Load unpacked", and select the extension directory.</li>
+        <li><strong>Open Side Panel:</strong> Click the extension icon to open the analysis panel.</li>
+        <li><strong>Analyze Page:</strong> Click "Analyze Page" to get an overview of this demo page.</li>
+        <li><strong>Check Accessibility:</strong> Click "Check Accessibility" to highlight issues (look for red/orange overlays).</li>
+        <li><strong>Inspect Elements:</strong> Hold Shift + Alt and click any element to inspect it in detail.</li>
+        <li><strong>Get AI Suggestions:</strong> After analyzing, switch to the "AI Suggestions" tab for design critiques.</li>
+      </ol>
+    </section>
+
+    <section class="setup-note">
+      <h2>⚙️ Chrome AI Setup</h2>
+      <div class="info-box">
+        <p><strong>To enable Chrome's built-in AI:</strong></p>
+        <ol>
+          <li>Ensure you have Chrome 138+ installed</li>
+          <li>Go to <code>chrome://flags/#prompt-api-for-gemini-nano</code> and enable it</li>
+          <li>Go to <code>chrome://flags/#writer-api-for-gemini-nano</code> and enable it</li>
+          <li>Go to <code>chrome://flags/#rewriter-api-for-gemini-nano</code> and enable it</li>
+          <li>Restart Chrome</li>
+          <li>The AI model will download automatically (~22GB, one-time download)</li>
+        </ol>
+        <p class="note">Note: Writer and Rewriter APIs are in Origin Trial. For production use, you'll need to register for an origin trial token.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 UI Critique AI Demo | Built with Chrome's Built-in AI APIs</p>
+  </footer>
+</body>
+</html>
