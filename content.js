@@ -1,5 +1,6 @@
 let selectedElement = null;
 let overlayElements = [];
+let lastContextMenuTarget = null;
 
 function highlightElement(element, color = '#ff6b6b', label = '') {
   const rect = element.getBoundingClientRect();
@@ -140,23 +141,31 @@ function extractFonts() {
   return Array.from(fonts);
 }
 
+document.addEventListener('contextmenu', (e) => {
+  lastContextMenuTarget = e.target;
+}, true);
+
+function analyzeElement(element) {
+  if (!element) return;
+  
+  selectedElement = element;
+  clearOverlays();
+  highlightElement(element, '#4CAF50', 'Selected Element');
+  const info = getElementInfo(element);
+  
+  chrome.runtime.sendMessage({
+    action: 'elementAnalyzed',
+    data: info
+  });
+}
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'analyzeElement') {
-    const element = document.elementFromPoint(
-      window.innerWidth / 2, 
-      window.innerHeight / 2
-    );
-    
-    if (element) {
-      selectedElement = element;
-      clearOverlays();
-      highlightElement(element, '#4CAF50', 'Selected Element');
-      const info = getElementInfo(element);
-      
-      chrome.runtime.sendMessage({
-        action: 'elementAnalyzed',
-        data: info
-      });
+  if (request.action === 'analyzeContextElement') {
+    if (lastContextMenuTarget) {
+      analyzeElement(lastContextMenuTarget);
+      lastContextMenuTarget = null;
+    } else {
+      console.warn('UI Critique AI: No context menu target found. Please try right-clicking again.');
     }
   } else if (request.action === 'analyzePage') {
     clearOverlays();
@@ -319,16 +328,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
     
-    selectedElement = e.target;
-    clearOverlays();
-    highlightElement(e.target, '#4CAF50', 'Inspecting');
-    
-    const info = getElementInfo(e.target);
-    chrome.runtime.sendMessage({
-      action: 'elementAnalyzed',
-      data: info
-    });
-    
+    analyzeElement(e.target);
     chrome.runtime.sendMessage({ action: 'openSidePanel' });
   }
 }, true);

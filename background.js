@@ -31,7 +31,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   let action = '';
   switch (info.menuItemId) {
     case 'analyze-element':
-      action = 'analyzeElement';
+      action = 'analyzeContextElement';
       break;
     case 'analyze-page':
       action = 'analyzePage';
@@ -41,10 +41,10 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       break;
   }
 
-  chrome.tabs.sendMessage(tab.id, {
-    action: action,
-    elementInfo: info
-  });
+  if (action) {
+    const messageOptions = { frameId: info.frameId };
+    chrome.tabs.sendMessage(tab.id, { action: action }, messageOptions);
+  }
 });
 
 chrome.action.onClicked.addListener(async (tab) => {
