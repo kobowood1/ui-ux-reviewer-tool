@@ -42,8 +42,10 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 
   if (action) {
-    const messageOptions = { frameId: info.frameId };
-    chrome.tabs.sendMessage(tab.id, { action: action }, messageOptions);
+    const messageOptions = info.frameId !== undefined ? { frameId: info.frameId } : {};
+    chrome.tabs.sendMessage(tab.id, { action: action }, messageOptions).catch(error => {
+      console.error('UI Critique AI: Failed to send message:', error);
+    });
   }
 });
 
